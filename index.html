@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,685 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b0b">
 <title>Barber Studio | Agendamento</title>
-
 <style>
-:root {
-  --bg:#0b0b0b;
-  --panel:#151515;
-  --gold:#d6ad55;
-  --muted:#aaa;
-  --line:#292929;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:#f7f3e9;
-  font-family:Arial,Helvetica,sans-serif;
-}
-header {
-  padding:28px 20px 18px;
-  text-align:center;
-  border-bottom:1px solid var(--line);
-}
-.logo {
-  font-size:12px;
-  letter-spacing:5px;
-  color:var(--gold);
-  text-transform:uppercase;
-}
-h1 {
-  font-family:Georgia,serif;
-  font-size:34px;
-  letter-spacing:2px;
-  margin:12px 0 6px;
-}
-.sub { color:var(--muted);font-size:13px; }
-main { width:min(100% - 32px,560px);margin:22px auto 48px; }
-section {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px;
-  margin:14px 0;
-}
-h2 { font-size:16px;margin:0 0 14px;color:var(--gold); }
-.services { display:grid;gap:10px; }
-.service {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  text-align:left;
-  width:100%;
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#101010;
-  color:#fff;
-  cursor:pointer;
-}
-.service.selected { border-color:var(--gold);background:#211b10; }
-.service strong { display:block;font-size:14px; }
-.service small { display:block;color:var(--muted);margin-top:5px; }
-.service b { color:var(--gold);font-size:12px; }
-label {
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin:12px 0 6px;
-}
-input,select {
-  width:100%;
-  padding:13px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:#0e0e0e;
-  color:white;
-  font-size:15px;
-}
-.grid { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
-.note { font-size:12px;line-height:1.5;color:var(--muted); }
-button.primary {
-  width:100%;
-  border:0;
-  border-radius:12px;
-  padding:16px;
-  background:var(--gold);
-  color:#17120a;
-  font-weight:bold;
-  font-size:15px;
-  margin-top:14px;
-  cursor:pointer;
-}
-button:disabled { opacity:.45;cursor:not-allowed; }
-footer { text-align:center;color:#777;font-size:11px;padding:0 20px 30px; }
-.notice {
-  background:#211b10;
-  border:1px solid #574522;
-  padding:12px;
-  border-radius:10px;
-  color:#e7d4a6;
-  font-size:12px;
-  line-height:1.5;
-}
-#message {
-  display:none;
-  padding:13px;
-  border-radius:10px;
-  margin-top:12px;
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-.success { display:block!important;background:#14251a;color:#b7e7c5; }
-.error { display:block!important;background:#301717;color:#ffc0c0; }
-.loading { color:var(--gold);font-size:13px;margin-top:10px; }
-.whatsapp-link {
-  display:block;
-  margin-top:12px;
-  color:var(--gold);
-}
+:root{--bg:#0b0b0b;--panel:#151515;--gold:#d6ad55;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Arial,Helvetica,sans-serif}
+header{padding:28px 20px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-size:12px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:34px;letter-spacing:2px;margin:12px 0 6px}
+.sub{color:var(--muted);font-size:13px}
+main{width:min(100% - 32px,560px);margin:22px auto 48px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h2{font-size:16px;margin:0 0 14px;color:var(--gold);letter-spacing:.5px}
+.services{display:grid;gap:10px}
+.service{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#101010;color:#fff}
+.service.selected{border-color:var(--gold);background:#211b10}
+.service strong{display:block;font-size:14px}.service small{display:block;color:var(--muted);margin-top:5px}
+.service b{color:var(--gold);font-size:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0e0e0e;color:white;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12px;line-height:1.5;color:var(--muted)}
+button.primary{width:100%;border:0;border-radius:12px;padding:16px;background:var(--gold);color:#17120a;font-weight:bold;font-size:15px;margin-top:14px}
+button:disabled{opacity:.45}
+footer{text-align:center;color:#777;font-size:11px;padding:0 20px 30px}
+.notice{background:#211b10;border:1px solid #574522;padding:12px;border-radius:10px;color:#e7d4a6;font-size:12px;line-height:1.5}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">Barbearia • Agendamento</div>
-  <h1 id="shopName">BARBER STUDIO</h1>
+  <h1>BARBER STUDIO</h1>
   <div class="sub">Seu horário, do seu jeito.</div>
 </header>
-
 <main>
-
-<section>
-  <h2>01 · Escolha o serviço</h2>
-  <div class="services" id="services">
-    <p class="note">Conectando ao sistema...</p>
-  </div>
-</section>
-
-<section>
-  <h2>02 · Escolha o dia e horário</h2>
-
-  <label for="date">Data</label>
-  <input id="date" type="date">
-
-  <div class="grid">
-    <div>
-      <label for="time">Horário</label>
-      <select id="time" disabled>
-        <option value="">Escolha a data</option>
-      </select>
+  <section>
+    <h2>01 · Escolha o serviço</h2>
+    <div class="services">
+      <button class="service selected" data-service="Corte" data-duration="30"><span><strong>Corte</strong><small>Duração aproximada: 30 min</small></span><b>SELECIONAR</b></button>
+      <button class="service" data-service="Barba" data-duration="30"><span><strong>Barba</strong><small>Duração provisória: 30 min</small></span><b>SELECIONAR</b></button>
+      <button class="service" data-service="Corte + barba" data-duration="60"><span><strong>Corte + barba</strong><small>Duração provisória: 60 min</small></span><b>SELECIONAR</b></button>
     </div>
-    <div>
-      <label for="duration">Duração</label>
-      <input id="duration" value="--" readonly>
+  </section>
+  <section>
+    <h2>02 · Escolha o dia e horário</h2>
+    <label for="date">Data</label>
+    <input id="date" type="date">
+    <div class="grid">
+      <div><label for="time">Horário</label><select id="time"><option value="">Escolha a data</option></select></div>
+      <div><label for="duration">Duração</label><input id="duration" value="30 minutos" readonly></div>
     </div>
-  </div>
-
-  <p class="note" id="scheduleNote">
-    Os horários são consultados diretamente no sistema.
-  </p>
-  <div id="timeLoading" class="loading"></div>
-</section>
-
-<section>
-  <h2>03 · Seus dados</h2>
-
-  <label for="name">Seu nome</label>
-  <input id="name" autocomplete="name" placeholder="Nome completo">
-
-  <label for="phone">Seu WhatsApp</label>
-  <input id="phone" type="tel" autocomplete="tel"
-    placeholder="(DDD) 00000-0000">
-
-  <button class="primary" id="send" disabled>
-    Confirmar agendamento
-  </button>
-
-  <div id="message"></div>
-
-  <p class="note">
-    Seu pedido será registrado diretamente no sistema da barbearia.
-  </p>
-</section>
-
-<div class="notice">
-  O agendamento só será confirmado depois que o sistema concluir
-  o cadastro com sucesso.
-</div>
-
+    <p class="note">Segunda a sexta: 08h–22h. Sábado e domingo: 08h–17h. Intervalo de almoço provisório: 12h–13h.</p>
+  </section>
+  <section>
+    <h2>03 · Seus dados</h2>
+    <label for="name">Seu nome</label><input id="name" autocomplete="name" placeholder="Nome completo">
+    <label for="phone">Seu WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="(DDD) 00000-0000">
+    <button class="primary" id="send">Solicitar agendamento pelo WhatsApp</button>
+    <p class="note">Ao continuar, o WhatsApp abrirá com os dados do seu pedido para enviar à barbearia.</p>
+  </section>
+  <div class="notice">Versão inicial: o pedido é enviado pelo WhatsApp. A reserva só fica confirmada depois que a barbearia responder. A sincronização automática e o bloqueio de horários entre clientes serão conectados na próxima etapa.</div>
 </main>
-
 <footer>BARBER STUDIO · Agendamento online</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-'use strict';
-
-// =====================================
-// CONFIGURAÇÃO DO SUPABASE
-// =====================================
-
-const SUPABASE_URL =
-  'https://tingiuswbufdqmthjrig.supabase.co';
-
-// COLOQUE AQUI SUA PUBLISHABLE KEY REAL.
-const SUPABASE_KEY = 'sb_publishable_TRqknkAt9eesVhCivSJvyA_ngFUWKuA';
-
-// =====================================
-// ELEMENTOS E VARIÁVEIS
-// =====================================
-
-const servicesBox = document.querySelector('#services');
-const dateInput = document.querySelector('#date');
-const timeSelect = document.querySelector('#time');
-const durationInput = document.querySelector('#duration');
-const sendButton = document.querySelector('#send');
-const messageBox = document.querySelector('#message');
-const timeLoading = document.querySelector('#timeLoading');
-
-let supabase = null;
-let services = [];
-let selectedService = null;
-let shopWhatsapp = '';
-let bookingCompleted = false;
-
-// =====================================
-// MENSAGENS
-// =====================================
-
-function showMessage(message, type) {
-  messageBox.textContent = message;
-  messageBox.className = type;
+const services=[...document.querySelectorAll('.service')];let selected='Corte',duration=30;
+services.forEach(btn=>btn.addEventListener('click',()=>{services.forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');selected=btn.dataset.service;duration=+btn.dataset.duration;document.querySelector('#duration').value=duration+' minutos';refreshTimes()}));
+const date=document.querySelector('#date'),time=document.querySelector('#time');
+const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);date.min=local;
+function refreshTimes(){time.innerHTML='';if(!date.value){time.innerHTML='<option value="">Escolha a data</option>';return}
+const d=new Date(date.value+'T12:00:00');const day=d.getDay();const end=(day===0||day===6)?17:22;const opts=[];
+for(let h=8;h<end;h++){for(let m=0;m<60;m+=30){if(h===12)continue;const start=h*60+m;if(start+duration<=end*60 && !(start<13*60 && start+duration>12*60)){opts.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`)}}}
+time.innerHTML='<option value="">Selecione</option>'+opts.map(t=>`<option>${t}</option>`).join('');
 }
-
-function clearMessage() {
-  messageBox.textContent = '';
-  messageBox.className = '';
-}
-
-function showServiceError(error) {
-  console.error('Erro ao carregar serviços:', error);
-
-  servicesBox.innerHTML = '';
-
-  const message = document.createElement('p');
-  message.className = 'note';
-  message.textContent =
-    'Não foi possível carregar os serviços. ' +
-    'Detalhes: ' + (error.message || 'Erro desconhecido');
-
-  servicesBox.appendChild(message);
-
-  const retry = document.createElement('button');
-  retry.type = 'button';
-  retry.className = 'primary';
-  retry.textContent = 'Tentar novamente';
-  retry.addEventListener('click', loadServices);
-
-  servicesBox.appendChild(retry);
-}
-
-// =====================================
-// DATA LOCAL
-// =====================================
-
-function localDate() {
-  const now = new Date();
-  const offset = now.getTimezoneOffset() * 60000;
-
-  return new Date(now.getTime() - offset)
-    .toISOString()
-    .slice(0, 10);
-}
-
-dateInput.min = localDate();
-
-// =====================================
-// CONFIGURAÇÕES DA BARBEARIA
-// =====================================
-
-async function loadShopConfig() {
-  const { data, error } = await supabase
-    .from('configuracoes')
-    .select('nome_barbearia, whatsapp')
-    .eq('id', 1)
-    .maybeSingle();
-
-  if (error) {
-    console.error('Erro nas configurações:', error);
-    return;
-  }
-
-  if (data) {
-    if (data.nome_barbearia) {
-      document.querySelector('#shopName').textContent =
-        data.nome_barbearia;
-
-      document.title =
-        data.nome_barbearia + ' | Agendamento';
-    }
-
-    shopWhatsapp = data.whatsapp || '';
-  }
-}
-
-// =====================================
-// CARREGAR SERVIÇOS
-// =====================================
-
-async function loadServices() {
-  servicesBox.innerHTML =
-    '<p class="note">Carregando serviços...</p>';
-
-  try {
-    const { data, error } = await supabase
-      .from('servicos')
-      .select('id,nome,descricao,preco,duracao_minutos')
-      .eq('ativo', true)
-      .order('id');
-
-    if (error) {
-      showServiceError(error);
-      return;
-    }
-
-    services = data || [];
-
-    if (!services.length) {
-      servicesBox.innerHTML =
-        '<p class="note">Nenhum serviço disponível no momento.</p>';
-      return;
-    }
-
-    servicesBox.innerHTML = '';
-
-    services.forEach(service => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'service';
-
-      const left = document.createElement('span');
-      const strong = document.createElement('strong');
-      const small = document.createElement('small');
-      const price = document.createElement('b');
-
-      strong.textContent = service.nome;
-
-      small.textContent =
-        (service.descricao || 'Serviço da barbearia') +
-        ' · ' + service.duracao_minutos + ' min';
-
-      const value = Number(service.preco || 0);
-
-      price.textContent = value > 0
-        ? value.toLocaleString('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
-          })
-        : 'CONSULTAR';
-
-      left.append(strong, small);
-      button.append(left, price);
-
-      button.addEventListener('click', () => {
-        selectService(service, button);
-      });
-
-      servicesBox.appendChild(button);
-    });
-
-    selectService(services[0], servicesBox.firstElementChild);
-
-  } catch (error) {
-    showServiceError(error);
-  }
-}
-
-// =====================================
-// SELECIONAR SERVIÇO
-// =====================================
-
-function selectService(service, button) {
-  selectedService = service;
-
-  document.querySelectorAll('.service').forEach(el => {
-    el.classList.remove('selected');
-  });
-
-  button.classList.add('selected');
-
-  durationInput.value =
-    service.duracao_minutos + ' minutos';
-
-  clearMessage();
-  loadAvailableTimes();
-}
-
-// =====================================
-// CONSULTAR HORÁRIOS
-// =====================================
-
-async function loadAvailableTimes() {
-  timeSelect.innerHTML =
-    '<option value="">Carregando...</option>';
-
-  timeSelect.disabled = true;
-  sendButton.disabled = true;
-  timeLoading.textContent = '';
-
-  if (bookingCompleted) return;
-
-  clearMessage();
-
-  if (!dateInput.value || !selectedService) {
-    timeSelect.innerHTML =
-      '<option value="">Escolha a data</option>';
-    return;
-  }
-
-  if (dateInput.value < localDate()) {
-    timeSelect.innerHTML =
-      '<option value="">Data inválida</option>';
-    return;
-  }
-
-  timeLoading.textContent =
-    'Consultando disponibilidade...';
-
-  try {
-    const { data, error } = await supabase.rpc(
-      'consultar_horarios',
-      {
-        p_data: dateInput.value,
-        p_servico_id: selectedService.id
-      }
-    );
-
-    timeLoading.textContent = '';
-
-    if (error) {
-      console.error('Erro nos horários:', error);
-
-      timeSelect.innerHTML =
-        '<option value="">Erro na consulta</option>';
-
-      showMessage(
-        'Erro ao consultar horários: ' + error.message,
-        'error'
-      );
-
-      return;
-    }
-
-    const available = (data || [])
-      .filter(slot => slot.disponivel);
-
-    timeSelect.innerHTML = '';
-
-    if (!available.length) {
-      timeSelect.innerHTML =
-        '<option value="">Nenhum horário disponível</option>';
-      return;
-    }
-
-    timeSelect.innerHTML =
-      '<option value="">Selecione um horário</option>';
-
-    available.forEach(slot => {
-      const option = document.createElement('option');
-      option.value = slot.horario.slice(0, 5);
-      option.textContent = slot.horario.slice(0, 5);
-      timeSelect.appendChild(option);
-    });
-
-    timeSelect.disabled = false;
-
-  } catch (error) {
-    timeLoading.textContent = '';
-
-    console.error('Falha na consulta:', error);
-
-    timeSelect.innerHTML =
-      '<option value="">Falha na conexão</option>';
-
-    showMessage(
-      'Falha na comunicação: ' + error.message,
-      'error'
-    );
-  }
-}
-
-dateInput.addEventListener('change', loadAvailableTimes);
-
-timeSelect.addEventListener('change', () => {
-  sendButton.disabled =
-    !timeSelect.value || bookingCompleted;
-
-  clearMessage();
+date.addEventListener('change',refreshTimes);
+document.querySelector('#send').addEventListener('click',()=>{
+const name=document.querySelector('#name').value.trim(),phone=document.querySelector('#phone').value.trim(),d=date.value,t=time.value;
+if(!name||!phone||!d||!t){alert('Preencha nome, WhatsApp, data e horário.');return}
+const msg=`Olá! Gostaria de solicitar um agendamento.%0A%0ANome: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(phone)}%0AServiço: ${encodeURIComponent(selected)}%0AData: ${encodeURIComponent(d)}%0AHorário: ${encodeURIComponent(t)}%0ADuração estimada: ${duration} minutos`;
+/* Trocar 5500000000000 pelo WhatsApp da barbearia, com DDI e DDD. */
+const barberNumber='5500000000000';
+if(barberNumber==='5500000000000'){alert('Ainda falta configurar o número de WhatsApp da barbearia. Envie esse número para personalizarmos o site.');return}
+window.location.href=`https://wa.me/${barberNumber}?text=${msg}`;
 });
-
-// =====================================
-// CONFIRMAR AGENDAMENTO
-// =====================================
-
-sendButton.addEventListener('click', async () => {
-  clearMessage();
-
-  if (bookingCompleted) return;
-
-  const name =
-    document.querySelector('#name').value.trim();
-
-  const phone =
-    document.querySelector('#phone').value.trim();
-
-  const date = dateInput.value;
-  const time = timeSelect.value;
-
-  if (!name || name.length < 2) {
-    showMessage('Informe seu nome completo.', 'error');
-    return;
-  }
-
-  if (phone.replace(/\D/g, '').length < 8) {
-    showMessage('Informe um WhatsApp válido.', 'error');
-    return;
-  }
-
-  if (!selectedService || !date || !time) {
-    showMessage(
-      'Escolha o serviço, a data e o horário.',
-      'error'
-    );
-    return;
-  }
-
-  sendButton.disabled = true;
-  sendButton.textContent = 'Registrando agendamento...';
-
-  try {
-    const { data, error } = await supabase.rpc(
-      'criar_agendamento',
-      {
-        p_nome: name,
-        p_telefone: phone,
-        p_servico_id: selectedService.id,
-        p_data: date,
-        p_horario: time
-      }
-    );
-
-    sendButton.textContent = 'Confirmar agendamento';
-
-    if (error) {
-      console.error('Erro ao criar agendamento:', error);
-
-      showMessage(
-        'Não foi possível concluir: ' + error.message,
-        'error'
-      );
-
-      await loadAvailableTimes();
-      return;
-    }
-
-    if (data === null || data === undefined) {
-      showMessage(
-        'O banco não retornou o código da reserva. ' +
-        'Consulte a barbearia antes de tentar novamente.',
-        'error'
-      );
-
-      sendButton.disabled = false;
-      return;
-    }
-
-    bookingCompleted = true;
-
-    showMessage(
-      'Agendamento confirmado! Código da reserva: #' +
-      data + '. Guarde esse número.',
-      'success'
-    );
-
-    timeSelect.innerHTML =
-      '<option value="">Agendamento realizado</option>';
-
-    timeSelect.disabled = true;
-    dateInput.disabled = true;
-    sendButton.disabled = true;
-
-    if (shopWhatsapp) {
-      const digits = shopWhatsapp.replace(/\D/g, '');
-
-      const number = digits.startsWith('55')
-        ? digits
-        : '55' + digits;
-
-      const text = [
-        'Olá! Acabei de realizar um agendamento pelo site.',
-        'Código: #' + data,
-        'Nome: ' + name,
-        'Serviço: ' + selectedService.nome,
-        'Data: ' + date,
-        'Horário: ' + time
-      ].join('\n');
-
-      const link = document.createElement('a');
-
-      link.href =
-        'https://wa.me/' + number +
-        '?text=' + encodeURIComponent(text);
-
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.className = 'whatsapp-link';
-      link.textContent =
-        'Avisar a barbearia pelo WhatsApp';
-
-      messageBox.appendChild(
-        document.createElement('br')
-      );
-
-      messageBox.appendChild(link);
-    }
-
-  } catch (error) {
-    console.error('Falha no agendamento:', error);
-
-    sendButton.textContent = 'Confirmar agendamento';
-
-    showMessage(
-      'Falha na comunicação com o sistema: ' +
-      error.message,
-      'error'
-    );
-
-    sendButton.disabled = false;
-  }
-});
-
-// =====================================
-// INICIALIZAÇÃO
-// =====================================
-
-async function initialize() {
- if (!SUPABASE_KEY) {
-    showServiceError({
-      message: 'A Publishable Key ainda não foi configurada.'
-    });
-    return;
-  }
-
-  if (!window.supabase) {
-    showServiceError({
-      message: 'A biblioteca do Supabase não carregou. Verifique sua conexão.'
-    });
-    return;
-  }
-
-  try {
-    supabase = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    await Promise.allSettled([
-      loadShopConfig(),
-      loadServices()
-    ]);
-
-  } catch (error) {
-    showServiceError(error);
-  }
-}
-
-initialize();
-
 </script>
 </body>
 </html>
