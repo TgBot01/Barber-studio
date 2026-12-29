@@ -82,6 +82,8 @@ if(!name||!phone||!d||!t){alert('Preencha nome, WhatsApp, data e horário.');ret
 const msg=`Olá! Gostaria de solicitar um agendamento.%0A%0ANome: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(phone)}%0AServiço: ${encodeURIComponent(selected)}%0AData: ${encodeURIComponent(d)}%0AHorário: ${encodeURIComponent(t)}%0ADuração estimada: ${duration} minutos`;
 /* Trocar 5500000000000 pelo WhatsApp da barbearia, com DDI e DDD. */
 const barberNumber='5500000000000';
+const SUPABASE_URL = 'https://tingiuswbufdqmthjrig.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_TRqknkAt9eesVhCivSJvyA_ngFUWKuA';
 if(barberNumber==='5500000000000'){alert('Estamos em fazer de desenvolvimento então erros podem acontecer e obrigado pela preferência.');return}
 window.location.href=`https://wa.me/${barberNumber}?text=${msg}`;
 });
