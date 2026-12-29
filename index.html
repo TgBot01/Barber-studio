@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<title>Barber Studio | Agendamento</title>
+<style>
+:root{--bg:#0b0b0b;--panel:#151515;--gold:#d6ad55;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Arial,Helvetica,sans-serif}
+header{padding:28px 20px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-size:12px;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:34px;letter-spacing:2px;margin:12px 0 6px}
+.sub{color:var(--muted);font-size:13px}
+main{width:min(100% - 32px,560px);margin:22px auto 48px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h2{font-size:16px;margin:0 0 14px;color:var(--gold);letter-spacing:.5px}
+.services{display:grid;gap:10px}
+.service{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#101010;color:#fff}
+.service.selected{border-color:var(--gold);background:#211b10}
+.service strong{display:block;font-size:14px}.service small{display:block;color:var(--muted);margin-top:5px}
+.service b{color:var(--gold);font-size:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0e0e0e;color:white;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:12px;line-height:1.5;color:var(--muted)}
+button.primary{width:100%;border:0;border-radius:12px;padding:16px;background:var(--gold);color:#17120a;font-weight:bold;font-size:15px;margin-top:14px}
+button:disabled{opacity:.45}
+footer{text-align:center;color:#777;font-size:11px;padding:0 20px 30px}
+.notice{background:#211b10;border:1px solid #574522;padding:12px;border-radius:10px;color:#e7d4a6;font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Barbearia • Agendamento</div>
+  <h1>BARBER STUDIO</h1>
+  <div class="sub">Seu horário, do seu jeito.</div>
+</header>
+<main>
+  <section>
+    <h2>01 · Escolha o serviço</h2>
+    <div class="services">
+      <button class="service selected" data-service="Corte" data-duration="30"><span><strong>Corte</strong><small>Duração aproximada: 30 min</small></span><b>SELECIONAR</b></button>
+      <button class="service" data-service="Barba" data-duration="30"><span><strong>Barba</strong><small>Duração provisória: 30 min</small></span><b>SELECIONAR</b></button>
+      <button class="service" data-service="Corte + barba" data-duration="60"><span><strong>Corte + barba</strong><small>Duração provisória: 60 min</small></span><b>SELECIONAR</b></button>
+    </div>
+  </section>
+  <section>
+    <h2>02 · Escolha o dia e horário</h2>
+    <label for="date">Data</label>
+    <input id="date" type="date">
+    <div class="grid">
+      <div><label for="time">Horário</label><select id="time"><option value="">Escolha a data</option></select></div>
+      <div><label for="duration">Duração</label><input id="duration" value="30 minutos" readonly></div>
+    </div>
+    <p class="note">Segunda a sexta: 08h–22h. Sábado e domingo: 08h–17h. Intervalo de almoço provisório: 12h–13h.</p>
+  </section>
+  <section>
+    <h2>03 · Seus dados</h2>
+    <label for="name">Seu nome</label><input id="name" autocomplete="name" placeholder="Nome completo">
+    <label for="phone">Seu WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="(DDD) 00000-0000">
+    <button class="primary" id="send">Solicitar agendamento pelo WhatsApp</button>
+    <p class="note">Ao continuar, o WhatsApp abrirá com os dados do seu pedido para enviar à barbearia.</p>
+  </section>
+  <div class="notice">Versão inicial: o pedido é enviado pelo WhatsApp. A reserva só fica confirmada depois que a barbearia responder. A sincronização automática e o bloqueio de horários entre clientes serão conectados na próxima etapa.</div>
+</main>
+<footer>BARBER STUDIO · Agendamento online</footer>
+<script>
+const services=[...document.querySelectorAll('.service')];let selected='Corte',duration=30;
+services.forEach(btn=>btn.addEventListener('click',()=>{services.forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');selected=btn.dataset.service;duration=+btn.dataset.duration;document.querySelector('#duration').value=duration+' minutos';refreshTimes()}));
+const date=document.querySelector('#date'),time=document.querySelector('#time');
+const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);date.min=local;
+function refreshTimes(){time.innerHTML='';if(!date.value){time.innerHTML='<option value="">Escolha a data</option>';return}
+const d=new Date(date.value+'T12:00:00');const day=d.getDay();const end=(day===0||day===6)?17:22;const opts=[];
+for(let h=8;h<end;h++){for(let m=0;m<60;m+=30){if(h===12)continue;const start=h*60+m;if(start+duration<=end*60 && !(start<13*60 && start+duration>12*60)){opts.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`)}}}
+time.innerHTML='<option value="">Selecione</option>'+opts.map(t=>`<option>${t}</option>`).join('');
+}
+date.addEventListener('change',refreshTimes);
+document.querySelector('#send').addEventListener('click',()=>{
+const name=document.querySelector('#name').value.trim(),phone=document.querySelector('#phone').value.trim(),d=date.value,t=time.value;
+if(!name||!phone||!d||!t){alert('Preencha nome, WhatsApp, data e horário.');return}
+const msg=`Olá! Gostaria de solicitar um agendamento.%0A%0ANome: ${encodeURIComponent(name)}%0AWhatsApp: ${encodeURIComponent(phone)}%0AServiço: ${encodeURIComponent(selected)}%0AData: ${encodeURIComponent(d)}%0AHorário: ${encodeURIComponent(t)}%0ADuração estimada: ${duration} minutos`;
+/* Trocar 5500000000000 pelo WhatsApp da barbearia, com DDI e DDD. */
+const barberNumber='5500000000000';
+if(barberNumber==='5500000000000'){alert('Ainda falta configurar o número de WhatsApp da barbearia. Envie esse número para personalizarmos o site.');return}
+window.location.href=`https://wa.me/${barberNumber}?text=${msg}`;
+});
+</script>
+</body>
+</html>
