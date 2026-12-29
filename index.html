@@ -653,10 +653,7 @@ sendButton.addEventListener('click', async () => {
 // =====================================
 
 async function initialize() {
-  if (
-    !SUPABASE_KEY ||
-    SUPABASE_KEY === 'sb_publishable_TRqknkAt9eesVhCivSJvyA_ngFUWKuA'
-  ) {
+ if (!SUPABASE_KEY) {
     showServiceError({
       message: 'A Publishable Key ainda não foi configurada.'
     });
