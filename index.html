@@ -1,124 +1,563 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b0b">
-<title>Barber Studio | Agenda</title>
+<title>Wallace Barbershop | Agenda</title>
+
 <style>
-:root{color-scheme:dark;--bg:#0b0b0b;--panel:#151515;--panel2:#1d1d1d;--line:#2b2b2b;--gold:#d6ad55;--text:#f5f5f5;--muted:#9a9a9a;--green:#163d2a;--greenline:#287448;--red:#4a2020}
+:root {
+  color-scheme: dark;
+  --bg:#0b0b0b;
+  --panel:#151515;
+  --panel2:#1d1d1d;
+  --line:#2b2b2b;
+  --gold:#d6ad55;
+  --text:#f5f5f5;
+  --muted:#9a9a9a;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Arial,Helvetica,sans-serif}
-button,input,select{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
 .top{position:sticky;top:0;z-index:5;background:#101010ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .topin{max-width:1200px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:800;letter-spacing:1.5px}.brand span{color:var(--gold)}
+.brand{font-weight:800;letter-spacing:1.2px}
+.brand span{color:var(--gold)}
 .wrap{max-width:1200px;margin:0 auto;padding:22px 18px 50px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:18px}
-h1{font-size:clamp(23px,4vw,32px);margin:0 0 4px}.sub{color:var(--muted);font-size:13px}
+h1{font-size:clamp(23px,4vw,32px);margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px}
 .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:9px}
-.btn:hover{border-color:var(--gold)}.primary{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:700}
+.btn:hover{border-color:var(--gold)}
+.primary{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:700}
 .month{font-weight:700;min-width:160px;text-align:center;font-size:16px}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 12px}
 .day{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 8px;text-align:center;color:var(--muted)}
 .day strong{display:block;color:var(--text);font-size:15px;margin-top:3px}
-.day.active{border-color:var(--gold);background:#292216}.day.active strong{color:var(--gold)}
+.day.active{border-color:var(--gold);background:#292216}
+.day.active strong{color:var(--gold)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0 16px}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#555}.dot.busy{background:#55b77b}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#555}
+.dot.busy{background:#55b77b}
 .schedule{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel)}
 .schedulehead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
-.schedulehead h2{font-size:16px;margin:0}.schedulehead small{color:var(--muted)}
+.schedulehead h2{font-size:16px;margin:0}
+.schedulehead small{color:var(--muted)}
 .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
-.slot{min-height:66px;background:var(--panel);border:0;color:var(--text);display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px}
-.slot:hover{background:#222}.time{width:52px;flex:none;color:#c9c9c9;font-variant-numeric:tabular-nums;font-weight:700}
-.slotinfo{min-width:0;flex:1}.slotname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slotmeta{font-size:12px;color:var(--muted);margin-top:2px}
+.slot{min-height:56px;background:var(--panel);border:0;color:var(--text);display:flex;align-items:center;gap:10px;text-align:left;padding:8px 11px}
+.slot:hover{background:#222}
+.time{width:48px;flex:none;color:#c9c9c9;font-variant-numeric:tabular-nums;font-weight:700}
+.slotinfo{min-width:0;flex:1}
+.slotname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slotmeta{font-size:12px;color:var(--muted);margin-top:2px}
 .slotprice{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}
-.slot.free .slotmeta{color:#777}.slot.busy{background:#14251b}.slot.busy:hover{background:#193222}
+.slot.free .slotmeta{color:#777}
+.slot.busy{background:#14251b}
+.slot.busy:hover{background:#193222}
 .note{margin-top:13px;color:var(--muted);font-size:12px}
 .overlay{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}
-.overlay.open{display:flex}.modal{width:min(100%,440px);background:#171717;border:1px solid #393939;border-radius:16px;padding:20px;box-shadow:0 20px 70px #0009}
-.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal h3{margin:0;font-size:19px}
+.overlay.open{display:flex}
+.modal{width:min(100%,440px);background:#171717;border:1px solid #393939;border-radius:16px;padding:20px;box-shadow:0 20px 70px #0009}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal h3{margin:0;font-size:19px}
 .close{border:0;background:transparent;color:#aaa;font-size:24px}
 .field{display:block;margin:12px 0 5px;color:#ccc;font-size:12px}
-input,select{width:100%;padding:12px;border:1px solid #383838;border-radius:9px;background:#0e0e0e;color:white;outline:none}
-input:focus,select:focus{border-color:var(--gold)}
-.actions{display:flex;gap:8px;margin-top:18px}.actions button{flex:1}
+input{width:100%;padding:12px;border:1px solid #383838;border-radius:9px;background:#0e0e0e;color:white;outline:none}
+input:focus{border-color:var(--gold)}
+.actions{display:flex;gap:8px;margin-top:18px}
+.actions button{flex:1}
 .delete{border-color:#713333;color:#ff9b9b;background:#2b1717}
 .empty{padding:18px;text-align:center;color:var(--muted)}
-@media(min-width:760px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.wrap{padding:17px 10px 35px}.topin{padding:12px}.days{gap:4px}.day{padding:9px 2px;font-size:11px}.day strong{font-size:13px}.slots{grid-template-columns:1fr}.slot{min-height:60px;padding:9px 12px}.month{min-width:130px}.controls .btn{padding:8px 10px}}
+.hidden{display:none!important}
+
+/* Login */
+.loginpage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginbox{width:min(100%,390px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:25px}
+.loginbox h1{font-size:24px;margin-bottom:5px}
+.loginbox .btn{width:100%;margin-top:18px}
+.loginerror{color:#ff9999;font-size:12px;margin-top:12px;min-height:18px}
+.loginbrand{text-align:center;margin-bottom:24px;font-size:20px;font-weight:800;letter-spacing:1px}
+.loginbrand span{color:var(--gold)}
+.logout{font-size:12px;padding:7px 10px}
+
+.compact .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compact .slot{min-height:39px;padding:5px 7px;gap:6px}
+.compact .time{width:42px;font-size:12px}
+.compact .slotmeta{font-size:10px;margin-top:0}
+.compact .slotname{font-size:12px}
+.compact .slotprice{font-size:11px}
+.compact .days{margin-top:10px;margin-bottom:8px}
+.compact .day{padding:7px 4px}
+
+@media(min-width:760px){
+ .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .compact .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ .wrap{padding:17px 10px 35px}
+ .topin{padding:12px}
+ .days{gap:4px}
+ .day{padding:9px 2px;font-size:11px}
+ .day strong{font-size:13px}
+ .slots{grid-template-columns:1fr}
+ .slot{min-height:52px;padding:8px 10px}
+ .month{min-width:130px}
+ .controls .btn{padding:8px 10px}
+ .compact .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="topin"><div class="brand">BARBER <span>STUDIO</span></div><div class="sub">Painel de agenda</div></div></header>
+
+<!-- LOGIN -->
+<section id="loginPage" class="loginpage">
+  <div class="loginbox">
+    <div class="loginbrand">WALLACE <span>BARBERSHOP</span></div>
+    <h1>Acesso à agenda</h1>
+    <p class="sub">Entre com a conta autorizada.</p>
+
+    <form id="loginForm">
+      <label class="field" for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username"
+        placeholder="E-mail do Wallace" required>
+
+      <label class="field" for="password">Senha</label>
+      <input id="password" type="password" autocomplete="current-password"
+        placeholder="Sua senha" required>
+
+      <button class="btn primary" id="loginButton" type="submit">
+        Entrar na agenda
+      </button>
+      <div class="loginerror" id="loginError"></div>
+    </form>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<div id="app" class="hidden">
+
+<header class="top">
+  <div class="topin">
+    <div>
+      <div class="brand">WALLACE <span>BARBERSHOP</span></div>
+      <div class="sub">Painel de agenda</div>
+    </div>
+    <button class="btn logout" id="logout">Sair</button>
+  </div>
+</header>
+
 <main class="wrap">
+
   <section class="head">
-    <div><h1>Agenda</h1><div class="sub">Visualização semanal · intervalos de 40 minutos</div></div>
+    <div>
+      <h1>Agenda</h1>
+      <div class="sub">Visualização semanal · intervalos de 40 minutos</div>
+    </div>
+
     <div class="controls">
       <button class="btn" id="prev" aria-label="Semana anterior">‹</button>
       <div class="month" id="monthLabel"></div>
       <button class="btn" id="next" aria-label="Próxima semana">›</button>
       <button class="btn" id="today">Hoje</button>
+      <button class="btn" id="compactBtn">Visão compacta</button>
     </div>
   </section>
+
   <div class="days" id="days"></div>
+
   <section class="schedule">
-    <div class="schedulehead"><h2 id="dayTitle"></h2><small>00:00 até 23:20</small></div>
+    <div class="schedulehead">
+      <h2 id="dayTitle"></h2>
+      <small id="rangeLabel">00:00 até 23:20</small>
+    </div>
     <div class="slots" id="slots"></div>
   </section>
-  <div class="legend"><span><i class="dot"></i>Disponível</span><span><i class="dot busy"></i>Agendado</span></div>
-  <p class="note">Demonstração: os dados ficam salvos somente neste navegador. Não use nomes ou dados reais de clientes até conectar o sistema a um banco de dados com acesso administrativo.</p>
+
+  <div class="legend">
+    <span><i class="dot"></i>Disponível</span>
+    <span><i class="dot busy"></i>Agendado</span>
+  </div>
+
+  <p class="note">
+    Agenda privada. Os agendamentos ficam salvos neste aparelho e navegador.
+  </p>
+
 </main>
+</div>
+
+<!-- MODAL -->
 <div class="overlay" id="overlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modalhead"><h3 id="modalTitle">Novo agendamento</h3><button class="close" id="close" aria-label="Fechar">×</button></div>
+    <div class="modalhead">
+      <h3 id="modalTitle">Novo agendamento</h3>
+      <button class="close" id="close" aria-label="Fechar">×</button>
+    </div>
+
     <div class="sub" id="modalWhen"></div>
+
     <form id="bookingForm">
-      <label class="field" for="client">Nome do cliente</label><input id="client" maxlength="80" placeholder="Ex.: João Silva" required>
-      <label class="field" for="service">Serviço</label><input id="service" maxlength="80" placeholder="Ex.: Corte" required>
-      <label class="field" for="price">Preço (R$)</label><input id="price" inputmode="decimal" placeholder="35,00" required>
-      <div class="actions"><button type="button" class="btn delete" id="remove" style="display:none">Cancelar horário</button><button class="btn primary" type="submit">Salvar</button></div>
+      <label class="field" for="client">Nome do cliente</label>
+      <input id="client" maxlength="80" placeholder="Ex.: João Silva" required>
+
+      <label class="field" for="service">Serviço</label>
+      <input id="service" maxlength="80" placeholder="Ex.: Corte" required>
+
+      <label class="field" for="price">Preço (R$)</label>
+      <input id="price" inputmode="decimal" placeholder="35,00" required>
+
+      <div class="actions">
+        <button type="button" class="btn delete" id="remove" style="display:none">
+          Cancelar horário
+        </button>
+        <button class="btn primary" type="submit">Salvar</button>
+      </div>
     </form>
   </div>
 </div>
+
+<!-- Supabase Auth -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const DAY_NAMES=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-const WEEK_DAYS=[2,3,4,5,6];
-const MONTHS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const slots=Array.from({length:36},(_,i)=>{const n=i*40;return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`});
-let weekStart=getTuesday(new Date()),selectedDate=null,selectedTime=null;
-const $=id=>document.getElementById(id);
-function getTuesday(date){const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());const diff=(d.getDay()-2+7)%7;d.setDate(d.getDate()-diff);return d}
-function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
-function key(date,time){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}|${time}`}
-function readBookings(){try{return JSON.parse(localStorage.getItem('barberStudioAgendaDemo')||'{}')}catch{return {}}}
-function writeBookings(data){localStorage.setItem('barberStudioAgendaDemo',JSON.stringify(data))}
-function fmtDate(d){return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`}
-function render(){
-  const end=addDays(weekStart,4);
-  $('monthLabel').textContent=weekStart.getMonth()===end.getMonth()?`${MONTHS[weekStart.getMonth()]} ${weekStart.getFullYear()}`:`${MONTHS[weekStart.getMonth()]} / ${MONTHS[end.getMonth()]} ${end.getFullYear()}`;
-  const active=selectedDate?fmtDate(selectedDate):fmtDate(weekStart);
-  $('days').innerHTML='';
-  WEEK_DAYS.forEach((dow,i)=>{const d=addDays(weekStart,i);const el=document.createElement('button');el.className='day'+(fmtDate(d)===active?' active':'');el.innerHTML=`${DAY_NAMES[dow].slice(0,3).toUpperCase()}<strong>${String(d.getDate()).padStart(2,'0')}</strong>`;el.onclick=()=>{selectedDate=d;render()};$('days').appendChild(el)});
-  if(!selectedDate||selectedDate<weekStart||selectedDate>end)selectedDate=weekStart;
-  $('dayTitle').textContent=`${DAY_NAMES[selectedDate.getDay()]}, ${fmtDate(selectedDate)}`;
-  const data=readBookings();$('slots').innerHTML='';
-  slots.forEach(time=>{const item=data[key(selectedDate,time)];const b=document.createElement('button');b.className='slot '+(item?'busy':'free');b.innerHTML=`<span class="time">${time}</span><span class="slotinfo">${item?`<span class="slotname"></span><span class="slotmeta"></span>`:`<span class="slotmeta">Horário disponível</span>`}</span>${item?'<span class="slotprice"></span>':'<span class="slotmeta">＋</span>'}`;
-    if(item){b.querySelector('.slotname').textContent=item.client;b.querySelector('.slotmeta').textContent=item.service;b.querySelector('.slotprice').textContent=`R$ ${item.price}`}
-    b.onclick=()=>openModal(time,item);$('slots').appendChild(b);
-  });
+/* CONFIGURAÇÃO SUPABASE */
+const SUPABASE_URL = 'https://tingiuswbufdqmthjrig.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_TRqknkAt9eesVhCivSJvyA_ngFUWKuA';
+
+const clientDB = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+/* ELEMENTOS */
+const $ = id => document.getElementById(id);
+
+const DAY_NAMES = [
+  'Domingo','Segunda','Terça','Quarta',
+  'Quinta','Sexta','Sábado'
+];
+
+const WEEK_DAYS = [2,3,4,5,6];
+
+const MONTHS = [
+  'janeiro','fevereiro','março','abril','maio','junho',
+  'julho','agosto','setembro','outubro','novembro','dezembro'
+];
+
+const slots = Array.from({length:36},(_,i)=>{
+  const n = i * 40;
+  return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+});
+
+let weekStart = getTuesday(new Date());
+let selectedDate = null;
+let selectedTime = null;
+let compact = false;
+
+const STORAGE_KEY = 'wallaceBarbershopAgenda';
+
+/* DATA */
+function getTuesday(date){
+  const d = new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  const diff = (d.getDay()-2+7)%7;
+  d.setDate(d.getDate()-diff);
+  return d;
 }
-function openModal(time,item){selectedTime=time;$('modalTitle').textContent=item?'Editar agendamento':'Novo agendamento';$('modalWhen').textContent=`${DAY_NAMES[selectedDate.getDay()]}, ${fmtDate(selectedDate)} às ${time}`;$('client').value=item?.client||'';$('service').value=item?.service||'Corte';$('price').value=item?.price||'35,00';$('remove').style.display=item?'block':'none';$('overlay').classList.add('open');$('client').focus()}
-function closeModal(){$('overlay').classList.remove('open')}
-$('bookingForm').addEventListener('submit',e=>{e.preventDefault();const data=readBookings();data[key(selectedDate,selectedTime)]={client:$('client').value.trim(),service:$('service').value.trim(),price:$('price').value.trim()};writeBookings(data);closeModal();render()});
-$('remove').onclick=()=>{const data=readBookings();delete data[key(selectedDate,selectedTime)];writeBookings(data);closeModal();render()};
-$('close').onclick=closeModal;$('overlay').onclick=e=>{if(e.target===$('overlay'))closeModal()};
-$('prev').onclick=()=>{weekStart=addDays(weekStart,-7);selectedDate=weekStart;render()};
-$('next').onclick=()=>{weekStart=addDays(weekStart,7);selectedDate=weekStart;render()};
-$('today').onclick=()=>{weekStart=getTuesday(new Date());selectedDate=weekStart;render()};
-render();
+
+function addDays(d,n){
+  const x = new Date(d);
+  x.setDate(x.getDate()+n);
+  return x;
+}
+
+function key(date,time){
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}|${time}`;
+}
+
+function readBookings(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+  }catch{
+    return {};
+  }
+}
+
+function writeBookings(data){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function fmtDate(d){
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+}
+
+/* AUTENTICAÇÃO */
+async function checkAdministrator(user){
+  const {data,error} = await clientDB
+    .from('administradores')
+    .select('user_id')
+    .eq('user_id',user.id)
+    .maybeSingle();
+
+  if(error) throw error;
+  return !!data;
+}
+
+async function showAgenda(user){
+  try{
+    const authorized = await checkAdministrator(user);
+
+    if(!authorized){
+      await clientDB.auth.signOut();
+      $('loginError').textContent = 'Esta conta não tem autorização para acessar a agenda.';
+      $('loginPage').classList.remove('hidden');
+      $('app').classList.add('hidden');
+      return;
+    }
+
+    $('loginPage').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    render();
+
+  }catch(error){
+    $('loginError').textContent =
+      'Não foi possível validar o acesso. Verifique a conexão e a Data API do Supabase.';
+    $('loginPage').classList.remove('hidden');
+    $('app').classList.add('hidden');
+  }
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  $('loginError').textContent = '';
+  $('loginButton').disabled = true;
+  $('loginButton').textContent = 'Verificando...';
+
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  const {data,error} = await clientDB.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  $('loginButton').disabled = false;
+  $('loginButton').textContent = 'Entrar na agenda';
+
+  if(error){
+    $('loginError').textContent = 'E-mail ou senha incorretos, ou falha de conexão.';
+    return;
+  }
+
+  $('password').value = '';
+  await showAgenda(data.user);
+});
+
+$('logout').onclick = async ()=>{
+  await clientDB.auth.signOut();
+  $('app').classList.add('hidden');
+  $('loginPage').classList.remove('hidden');
+  $('password').value = '';
+};
+
+clientDB.auth.onAuthStateChange((event,session)=>{
+  if(event === 'SIGNED_OUT'){
+    $('app').classList.add('hidden');
+    $('loginPage').classList.remove('hidden');
+  }
+});
+
+/* AGENDA */
+function render(){
+  const end = addDays(weekStart,4);
+
+  $('monthLabel').textContent =
+    weekStart.getMonth()===end.getMonth()
+    ? `${MONTHS[weekStart.getMonth()]} ${weekStart.getFullYear()}`
+    : `${MONTHS[weekStart.getMonth()]} / ${MONTHS[end.getMonth()]} ${end.getFullYear()}`;
+
+  const active = selectedDate ? fmtDate(selectedDate) : fmtDate(weekStart);
+  $('days').innerHTML = '';
+
+  WEEK_DAYS.forEach((dow,i)=>{
+    const d = addDays(weekStart,i);
+    const el = document.createElement('button');
+    el.className = 'day'+(fmtDate(d)===active?' active':'');
+    el.innerHTML = `${DAY_NAMES[dow].slice(0,3).toUpperCase()}<strong>${String(d.getDate()).padStart(2,'0')}</strong>`;
+    el.onclick = ()=>{
+      selectedDate = d;
+      render();
+    };
+    $('days').appendChild(el);
+  });
+
+  if(!selectedDate || selectedDate<weekStart || selectedDate>end){
+    selectedDate = weekStart;
+  }
+
+  $('dayTitle').textContent =
+    `${DAY_NAMES[selectedDate.getDay()]}, ${fmtDate(selectedDate)}`;
+
+  const data = readBookings();
+  $('slots').innerHTML = '';
+
+  const visibleSlots = compact
+    ? slots.filter(t=>t>='10:00' && t<='23:20')
+    : slots;
+
+  $('rangeLabel').textContent = compact
+    ? '10:00 até 23:20'
+    : '00:00 até 23:20';
+
+  visibleSlots.forEach(time=>{
+    const item = data[key(selectedDate,time)];
+    const b = document.createElement('button');
+
+    b.className = 'slot '+(item?'busy':'free');
+
+    const timeEl = document.createElement('span');
+    timeEl.className = 'time';
+    timeEl.textContent = time;
+    b.appendChild(timeEl);
+
+    const info = document.createElement('span');
+    info.className = 'slotinfo';
+
+    if(item){
+      const name = document.createElement('span');
+      name.className = 'slotname';
+      name.textContent = item.client;
+
+      const service = document.createElement('span');
+      service.className = 'slotmeta';
+      service.textContent = item.service;
+
+      info.append(name,service);
+
+      const price = document.createElement('span');
+      price.className = 'slotprice';
+      price.textContent = `R$ ${item.price}`;
+
+      b.append(info,price);
+    }else{
+      const free = document.createElement('span');
+      free.className = 'slotmeta';
+      free.textContent = 'Horário disponível';
+      info.appendChild(free);
+      b.append(info);
+    }
+
+    b.onclick = ()=>openModal(time,item);
+    $('slots').appendChild(b);
+  });
+
+  $('compactBtn').textContent = compact
+    ? 'Visão completa'
+    : 'Visão compacta';
+}
+
+function openModal(time,item){
+  selectedTime = time;
+
+  $('modalTitle').textContent =
+    item ? 'Editar agendamento' : 'Novo agendamento';
+
+  $('modalWhen').textContent =
+    `${DAY_NAMES[selectedDate.getDay()]}, ${fmtDate(selectedDate)} às ${time}`;
+
+  $('client').value = item?.client || '';
+  $('service').value = item?.service || 'Corte';
+  $('price').value = item?.price || '35,00';
+
+  $('remove').style.display = item ? 'block' : 'none';
+  $('overlay').classList.add('open');
+  $('client').focus();
+}
+
+function closeModal(){
+  $('overlay').classList.remove('open');
+}
+
+$('bookingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const data = readBookings();
+
+  data[key(selectedDate,selectedTime)] = {
+    client:$('client').value.trim(),
+    service:$('service').value.trim(),
+    price:$('price').value.trim()
+  };
+
+  writeBookings(data);
+  closeModal();
+  render();
+});
+
+$('remove').onclick = ()=>{
+  const data = readBookings();
+  delete data[key(selectedDate,selectedTime)];
+  writeBookings(data);
+  closeModal();
+  render();
+};
+
+$('close').onclick = closeModal;
+
+$('overlay').onclick = e=>{
+  if(e.target === $('overlay')) closeModal();
+};
+
+$('prev').onclick = ()=>{
+  weekStart = addDays(weekStart,-7);
+  selectedDate = weekStart;
+  render();
+};
+
+$('next').onclick = ()=>{
+  weekStart = addDays(weekStart,7);
+  selectedDate = weekStart;
+  render();
+};
+
+$('today').onclick = ()=>{
+  weekStart = getTuesday(new Date());
+  selectedDate = weekStart;
+  render();
+};
+
+$('compactBtn').onclick = ()=>{
+  compact = !compact;
+  $('app').classList.toggle('compact',compact);
+  render();
+};
+
+/* INÍCIO */
+async function init(){
+  const {data,error} = await clientDB.auth.getSession();
+
+  if(error || !data.session){
+    $('loginPage').classList.remove('hidden');
+    $('app').classList.add('hidden');
+    return;
+  }
+
+  await showAgenda(data.session.user);
+}
+
+init();
 </script>
+
 </body>
 </html>
