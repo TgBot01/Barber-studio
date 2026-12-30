@@ -35,7 +35,7 @@ h1{font-size:clamp(23px,4vw,32px);margin:0 0 4px}
 .btn:hover{border-color:var(--gold)}
 .primary{background:var(--gold);border-color:var(--gold);color:#17120a;font-weight:700}
 .month{font-weight:700;min-width:160px;text-align:center;font-size:16px}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:18px 0 12px}
 .day{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 8px;text-align:center;color:var(--muted)}
 .day strong{display:block;color:var(--text);font-size:15px;margin-top:3px}
 .day.active{border-color:var(--gold);background:#292216}
@@ -208,7 +208,7 @@ input:focus{border-color:var(--gold)}
       <input id="service" maxlength="80" placeholder="Ex.: Corte" required>
 
       <label class="field" for="price">Preço (R$)</label>
-      <input id="price" inputmode="decimal" placeholder="35,00" required>
+      <input id="price" inputmode="decimal" placeholder="50,00" required>
 
       <div class="actions">
         <button type="button" class="btn delete" id="remove" style="display:none">
@@ -248,7 +248,7 @@ const DAY_NAMES = [
   'Quinta','Sexta','Sábado'
 ];
 
-const WEEK_DAYS = [2,3,4,5,6];
+const WEEK_DAYS = [1,2,3,4,5,6,0];
 
 const MONTHS = [
   'janeiro','fevereiro','março','abril','maio','junho',
@@ -260,7 +260,7 @@ const slots = Array.from({length:36},(_,i)=>{
   return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 });
 
-let weekStart = getTuesday(new Date());
+let weekStart = getMonday(new Date());
 let selectedDate = null;
 let selectedTime = null;
 let compact = false;
@@ -268,9 +268,9 @@ let compact = false;
 const STORAGE_KEY = 'wallaceBarbershopAgenda';
 
 /* DATA */
-function getTuesday(date){
+function getMonday(date){
   const d = new Date(date.getFullYear(),date.getMonth(),date.getDate());
-  const diff = (d.getDay()-2+7)%7;
+  const diff = (d.getDay()+6)%7;
   d.setDate(d.getDate()-diff);
   return d;
 }
@@ -380,7 +380,7 @@ clientDB.auth.onAuthStateChange((event,session)=>{
 
 /* AGENDA */
 function render(){
-  const end = addDays(weekStart,4);
+  const end = addDays(weekStart,6);
 
   $('monthLabel').textContent =
     weekStart.getMonth()===end.getMonth()
@@ -478,7 +478,7 @@ function openModal(time,item){
 
   $('client').value = item?.client || '';
   $('service').value = item?.service || 'Corte';
-  $('price').value = item?.price || '35,00';
+  $('price').value = item?.price || '50,00';
 
   $('remove').style.display = item ? 'block' : 'none';
   $('overlay').classList.add('open');
@@ -532,7 +532,7 @@ $('next').onclick = ()=>{
 };
 
 $('today').onclick = ()=>{
-  weekStart = getTuesday(new Date());
+  weekStart = getMonday(new Date());
   selectedDate = weekStart;
   render();
 };
